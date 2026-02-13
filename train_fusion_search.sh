@@ -18,7 +18,7 @@
 # =============================================================================
 
 # Fusion types array (matches SLURM_ARRAY_TASK_ID 0-5)
-FUSION_TYPES=("none" "early" "late" "attention" "film" "hybrid")
+FUSION_TYPES=("none" "early" "late" "attention" "film" "hybrid") # "none"
 FUSION_TYPE=${FUSION_TYPES[$SLURM_ARRAY_TASK_ID]}
 
 echo "=============================================="
@@ -59,10 +59,24 @@ LR=1e-4
 NUM_CHANNELS=100
 LOSS_FN="dice_loss"
 
+# WANDB config: set these as needed
+WANDB_PROJECT=${WANDB_PROJECT:-multimodal-ters}
+WANDB_RUN_NAME=${WANDB_RUN_NAME:-fusion_${FUSION_TYPE}_${SLURM_JOB_ID}}
+
 # Run training
 echo ""
 echo "Starting training with fusion_type=$FUSION_TYPE..."
+echo "WANDB_PROJECT: $WANDB_PROJECT"
+echo "WANDB_RUN_NAME: $WANDB_RUN_NAME"
 echo ""
+
+# Export WANDB environment variables for python
+export WANDB_PROJECT
+export WANDB_RUN_NAME
+# Optionally set WANDB_API_KEY for authentication
+if [ ! -z "$WANDB_API_KEY" ]; then
+    export WANDB_API_KEY
+fi
 
 python /scratch/work/sethih1/Multimodal_TERS/train_multimodal.py \
     --fusion_type $FUSION_TYPE \
