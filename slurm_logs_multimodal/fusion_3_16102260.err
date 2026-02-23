@@ -1,0 +1,9 @@
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: sethih10 (sethih10-epfl) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run p4fp4t6a
+wandb: Tracking run with wandb version 0.25.0
+wandb: Run data is saved locally in /scratch/work/sethih1/Multimodal_TERS/wandb/run-20260213_193710-p4fp4t6a
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fusion_attention_16102264
+wandb: ⭐️ View project at https://wandb.ai/sethih10-epfl/multimodal-ters
+wandb: 🚀 View run at https://wandb.ai/sethih10-epfl/multimodal-ters/runs/p4fp4t6a

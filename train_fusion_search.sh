@@ -62,7 +62,7 @@ LOSS_FN="dice_loss"
 # WANDB config: set these as needed
 WANDB_PROJECT=${WANDB_PROJECT:-multimodal-ters}
 WANDB_RUN_NAME=${WANDB_RUN_NAME:-fusion_${FUSION_TYPE}_${SLURM_JOB_ID}}
-
+WANDB_API_KEY=8e4e0db2307a46c329b7d30d5f7ab11a176ba158
 # Run training
 echo ""
 echo "Starting training with fusion_type=$FUSION_TYPE..."
@@ -73,10 +73,13 @@ echo ""
 # Export WANDB environment variables for python
 export WANDB_PROJECT
 export WANDB_RUN_NAME
-# Optionally set WANDB_API_KEY for authentication
-if [ ! -z "$WANDB_API_KEY" ]; then
+
+
+# Export WANDB_API_KEY if it is set
+if [ -n "$WANDB_API_KEY" ]; then
     export WANDB_API_KEY
 fi
+
 
 python /scratch/work/sethih1/Multimodal_TERS/train_multimodal.py \
     --fusion_type $FUSION_TYPE \

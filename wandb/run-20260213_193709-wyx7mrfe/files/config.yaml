@@ -1,0 +1,141 @@
+_wandb:
+    value:
+        cli_version: 0.25.0
+        e:
+            dsfr4dalv8c9gkwh4buq71y7vbltg4ez:
+                args:
+                    - --fusion_type
+                    - late
+                    - --train_path
+                    - /scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/train.h5
+                    - --val_path
+                    - /scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/val.h5
+                    - --save_dir
+                    - /scratch/work/sethih1/checkpoints_multimodal
+                    - --epochs
+                    - "100"
+                    - --batch_size
+                    - "16"
+                    - --lr
+                    - "1e-4"
+                    - --num_channels
+                    - "100"
+                    - --loss_fn
+                    - dice_loss
+                    - --num_workers
+                    - "8"
+                codePath: train_multimodal.py
+                codePathLocal: train_multimodal.py
+                cpu_count: 64
+                cpu_count_logical: 128
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "1080234024960"
+                        used: "3843969024"
+                email: sethih10@gmail.com
+                executable: /scratch/phys/sin/sethih1/venv/multimodal-ters/bin/python
+                git:
+                    commit: 3df4f9636578cdefe8592ed04cd03760ff8455d7
+                    remote: https://github.com/sethih10/Multimodal-ters.git
+                gpu: NVIDIA H200
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-87db8adc-bc44-c7b5-0098-b88f8afbee90
+                host: gpu56.int.triton.aalto.fi
+                memory:
+                    total: "2163998310400"
+                os: Linux-5.14.0-570.77.1.el9_6.x86_64-x86_64-with-glibc2.34
+                program: /scratch/work/sethih1/Multimodal_TERS/train_multimodal.py
+                python: CPython 3.12.2
+                root: /scratch/work/sethih1/Multimodal_TERS
+                slurm:
+                    array_job_id: "16102260"
+                    array_task_count: "6"
+                    array_task_id: "2"
+                    array_task_max: "5"
+                    array_task_min: "0"
+                    array_task_step: "1"
+                    cluster_name: triton
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpus_on_node: "16"
+                    cpus_per_task: "16"
+                    gpus: "1"
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: aalto_users
+                    job_cpus_per_node: "16"
+                    job_end_time: "1771176985"
+                    job_gid: "3155757"
+                    job_gpus: "1"
+                    job_id: "16102263"
+                    job_name: multimodal_fusion
+                    job_nodelist: gpu56
+                    job_num_nodes: "1"
+                    job_partition: gpu-h200-141g-short
+                    job_qos: normal
+                    job_start_time: "1771004185"
+                    job_uid: "3155757"
+                    job_user: sethih1
+                    jobid: "16102263"
+                    localid: "0"
+                    mem_per_node: "204800"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: gpu56
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    submit_dir: /scratch/work/sethih1/Multimodal_TERS
+                    submit_host: login4.triton.aalto.fi
+                    task_pid: "3140547"
+                    tasks_per_node: "1"
+                    topology_addr: s0-0.s1-20.gpu56
+                    topology_addr_pattern: switch.switch.node
+                    tres_per_task: cpu=16
+                startedAt: "2026-02-13T17:37:09.624572Z"
+                writerId: dsfr4dalv8c9gkwh4buq71y7vbltg4ez
+        m: []
+        python_version: 3.12.2
+        t:
+            "1":
+                - 1
+                - 41
+            "2":
+                - 1
+                - 41
+            "3":
+                - 13
+                - 16
+            "4": 3.12.2
+            "5": 0.25.0
+            "12": 0.25.0
+            "13": linux-x86_64
+batch_size:
+    value: 16
+compare:
+    value: false
+epochs:
+    value: 100
+fusion_type:
+    value: late
+loss_fn:
+    value: dice_loss
+lr:
+    value: 0.0001
+max_freqs:
+    value: 60
+num_channels:
+    value: 100
+num_workers:
+    value: 8
+save_dir:
+    value: /scratch/work/sethih1/checkpoints_multimodal
+train_path:
+    value: /scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/train.h5
+val_path:
+    value: /scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/val.h5

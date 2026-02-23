@@ -1,0 +1,12 @@
+{"time":"2026-02-13T19:37:10.514208572+02:00","level":"INFO","msg":"stream: starting","core version":"0.25.0"}
+{"time":"2026-02-13T19:37:10.921319255+02:00","level":"INFO","msg":"stream: created new stream","id":"at5zjmrh"}
+{"time":"2026-02-13T19:37:10.92138593+02:00","level":"INFO","msg":"handler: started","stream_id":"at5zjmrh"}
+{"time":"2026-02-13T19:37:10.921936619+02:00","level":"INFO","msg":"stream: started","id":"at5zjmrh"}
+{"time":"2026-02-13T19:37:10.921948748+02:00","level":"INFO","msg":"sender: started","stream_id":"at5zjmrh"}
+{"time":"2026-02-13T19:37:10.921965008+02:00","level":"INFO","msg":"writer: started","stream_id":"at5zjmrh"}
+{"time":"2026-02-13T20:14:16.329391392+02:00","level":"INFO","msg":"api: retrying HTTP error","status":502,"url":"https://api.wandb.ai/files/sethih10-epfl/multimodal-ters/at5zjmrh/file_stream","body":"\n<html><head>\n<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<title>502 Server Error</title>\n</head>\n<body text=#000000 bgcolor=#ffffff>\n<h1>Error: Server Error</h1>\n<h2>The server encountered a temporary error and could not complete your request.<p>Please try again in 30 seconds.</h2>\n<h2></h2>\n</body></html>\n"}
+{"time":"2026-02-13T20:58:03.016453337+02:00","level":"INFO","msg":"stream: closing","id":"at5zjmrh"}
+{"time":"2026-02-13T20:58:03.980986381+02:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-13T20:58:04.365919609+02:00","level":"INFO","msg":"handler: closed","stream_id":"at5zjmrh"}
+{"time":"2026-02-13T20:58:04.366262086+02:00","level":"INFO","msg":"sender: closed","stream_id":"at5zjmrh"}
+{"time":"2026-02-13T20:58:04.366280213+02:00","level":"INFO","msg":"stream: closed","id":"at5zjmrh"}

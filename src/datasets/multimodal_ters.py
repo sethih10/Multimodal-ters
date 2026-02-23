@@ -35,6 +35,9 @@ class MultimodalTERSDataset(Dataset):
         target = torch.from_numpy(target).float()
         str_idx = self.indices[idx]
         frequencies = np.array(self.hf['frequencies'][str_idx])
+
+
+        # Frequency preprocessing
         frequencies_norm = frequencies / 4000.0
         freq_padded = np.zeros(self.max_freqs, dtype=np.float32)
         freq_mask = np.zeros(self.max_freqs, dtype=np.float32)
@@ -43,6 +46,9 @@ class MultimodalTERSDataset(Dataset):
         freq_mask[:n_freqs] = 1.0
         freq_padded = torch.from_numpy(freq_padded)
         freq_mask = torch.from_numpy(freq_mask)
+
+
+        
         if self.t_image is not None:
             image = self.t_image(image)
         return {
