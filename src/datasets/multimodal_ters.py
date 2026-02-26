@@ -39,6 +39,7 @@ class MultimodalTERSDataset(Dataset):
 
 
         # Frequency preprocessing
+        n_freqs = len(frequencies)
         if self.freq_encoding == 'normalize':
             # Normalization and padding approach
             frequencies_norm = frequencies / 4000.0
@@ -51,32 +52,29 @@ class MultimodalTERSDataset(Dataset):
             freq_mask = torch.from_numpy(freq_mask)
             freq_feat = freq_padded
         else:
-            # Default: one-hot binning
+            # Default: single 400-dim multi-hot binning
             num_bins = 400
             bin_width = 4000.0 / num_bins
-            n_freqs = min(len(frequencies), self.max_freqs)
-            freq_onehot = np.zeros((self.max_freqs, num_bins), dtype=np.float32)
-            freq_mask = np.zeros(self.max_freqs, dtype=np.float32)
-            for i in range(n_freqs):
-                freq = frequencies[i]
+            freq_binned = np.zeros(num_bins, dtype=np.float32)
+            for freq in frequencies:
                 bin_idx = int(freq // bin_width)
-                bin_idx = min(bin_idx, num_bins - 1)  # ensure within bounds
-                freq_onehot[i, bin_idx] = 1.0
-                freq_mask[i] = 1.0
-            freq_onehot = torch.from_numpy(freq_onehot)
-            freq_mask = torch.from_numpy(freq_mask)
-            freq_feat = freq_onehot
+                bin_idx = min(bin_idx, num_bins - 1)
+                freq_binned[bin_idx] = 1.0
+            freq_feat = torch.from_numpy(freq_binned)
+            freq_mask = None  # Not needed for single vector
 
 
         
         if self.t_image is not None:
             image = self.t_image(image)
-        return {
+        out = {
             'image': image,
             'frequencies': freq_feat,
-            'freq_mask': freq_mask,
             'target': target,
             'n_freqs': n_freqs
         }
+        if self.freq_encoding == 'normalize':
+            out['freq_mask'] = freq_mask
+        return out
     def close(self):
         self.hf.close()
