@@ -47,7 +47,10 @@ def train_one_epoch(model, loader, optimizer, criterion, device):
     for batch in loader:
         image = batch['image'].to(device)
         frequencies = batch['frequencies'].to(device)
-        freq_mask = batch['freq_mask'].to(device)
+        freq_mask = batch.get('freq_mask')
+        if freq_mask is None:
+            freq_mask = torch.ones_like(frequencies)
+        freq_mask = freq_mask.to(device)
         target = batch['target'].to(device)
         
         optimizer.zero_grad()
@@ -74,7 +77,10 @@ def evaluate(model, loader, criterion, device):
         for batch in loader:
             image = batch['image'].to(device)
             frequencies = batch['frequencies'].to(device)
-            freq_mask = batch['freq_mask'].to(device)
+            freq_mask = batch.get('freq_mask')
+            if freq_mask is None:
+                freq_mask = torch.ones_like(frequencies)
+            freq_mask = freq_mask.to(device)
             target = batch['target'].to(device)
             
             output = model(image, frequencies, freq_mask)
