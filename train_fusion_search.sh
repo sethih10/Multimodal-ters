@@ -35,7 +35,7 @@ nvidia-smi
 
 # Create log directories
 mkdir -p /scratch/work/sethih1/slurm_logs_multimodal
-mkdir -p /scratch/work/sethih1/checkpoints_multimodal
+mkdir -p /scratch/work/sethih1/checkpoints_multimodal_again
 
 # Load environment
 source /scratch/phys/sin/sethih1/venv/multimodal-ters/bin/activate
@@ -52,7 +52,7 @@ RESOURCE_MONITOR_PID=$!
 # Training configuration
 TRAIN_PATH="/scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/train.h5"
 VAL_PATH="/scratch/phys/sin/sethih1/Multimodal_TERS/planar_hdf5_0.05/val.h5"
-SAVE_DIR="/scratch/work/sethih1/checkpoints_multimodal"
+SAVE_DIR="/scratch/work/sethih1/checkpoints_multimodal_again"
 EPOCHS=100
 BATCH_SIZE=16
 LR=1e-4
@@ -60,8 +60,8 @@ NUM_CHANNELS=100
 LOSS_FN="dice_loss"
 
 # WANDB config: set these as needed
-WANDB_PROJECT=${WANDB_PROJECT:-multimodal-ters}
-WANDB_RUN_NAME=${WANDB_RUN_NAME:-fusion_${FUSION_TYPE}_${SLURM_JOB_ID}}
+WANDB_PROJECT=${WANDB_PROJECT:-multimodal-ters-freq-bin-again}
+WANDB_RUN_NAME=${WANDB_RUN_NAME:-fusion_${FUSION_TYPE}} # _${SLURM_JOB_ID}}
 WANDB_API_KEY=8e4e0db2307a46c329b7d30d5f7ab11a176ba158
 # Run training
 echo ""
